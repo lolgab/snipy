@@ -12,7 +12,7 @@ Scala Native 0.5 implements `java.lang.ref.Cleaner` on top of the GC's weak refe
 
 The cleaner never calls into Python itself: it may run inside the GC or on a thread that doesn't hold the GIL, where touching Python would be unsafe.
 
-This works with the `immix` (default), `commix` and `boehm` GCs. With `none`, which has no weak references, objects are only released by `dispose` and `Py.local`.
+This is tested with the `immix` (default) and `commix` GCs. With `none`, which has no weak references, objects are only released by `dispose` and `Py.local`.
 
 ## Deterministic release
 

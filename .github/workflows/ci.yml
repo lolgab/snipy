@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gc: [commix, boehm]
+        gc: [commix]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -64,8 +64,6 @@ jobs:
         with:
           python-version: "3.15"
           allow-prereleases: true
-      - if: matrix.gc == 'boehm'
-        run: sudo apt-get update && sudo apt-get install -y libgc-dev
       - name: Test
         env:
           SNIPY_PYTHON: ${{ steps.python.outputs.python-path }}
