@@ -102,10 +102,8 @@ object Python {
 
   private val pending = new ConcurrentLinkedQueue[Release]()
 
-  // Boehm supports weak references, but on Scala Native 0.5.12 registering many
-  // of them from several threads deadlocks inside its finalizer notification.
   private val cleaner: Cleaner | Null =
-    if (LinktimeInfo.isWeakReferenceSupported && !LinktimeInfo.gc.isBoehm) Cleaner.create(null)
+    if (LinktimeInfo.isWeakReferenceSupported) Cleaner.create(null)
     else null
 
   private[snipy] def track(owner: Py, ptr: PyPtr): Runnable | Cleaner.Cleanable = {

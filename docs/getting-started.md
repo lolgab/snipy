@@ -6,8 +6,8 @@ snipy embeds the CPython interpreter in a [Scala Native](https://scala-native.or
 
 | | Version |
 |---|---|
-| Scala | 3.3 LTS or newer |
-| Scala Native | 0.5.x |
+| Scala | 3.9 or newer |
+| Scala Native | 0.5.14 or newer |
 | Python | 3.12 or newer, with its shared library (`libpython3.x`) |
 
 Most Python distributions ship the shared library: Homebrew, the python.org installers, `actions/setup-python`, Debian/Ubuntu (`libpython3.x-dev`), pyenv when built with `--enable-shared`.
@@ -17,7 +17,7 @@ Most Python distributions ship the shared library: Homebrew, the python.org inst
 `project/plugins.sbt`:
 
 ```scala
-addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.12")
+addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.14")
 ```
 
 `build.sbt`:
@@ -27,7 +27,7 @@ import scala.sys.process.*
 
 enablePlugins(ScalaNativePlugin)
 
-scalaVersion := "3.3.9"
+scalaVersion := "3.9.0"
 libraryDependencies += "com.github.lolgab" %%% "snipy" % "0.1.0" // `%%` on sbt 2
 
 // Link against libpython. SNIPY_PYTHON selects another interpreter.
@@ -47,9 +47,9 @@ The `-rpath` flag lets the binary find `libpython` at run time without setting `
 ## Scala CLI
 
 ```scala
-//> using scala 3.3.9
+//> using scala 3.9.0
 //> using platform native
-//> using nativeVersion 0.5.12
+//> using nativeVersion 0.5.14
 //> using dep com.github.lolgab::snipy::0.1.0
 ```
 

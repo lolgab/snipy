@@ -26,13 +26,13 @@ import snipy.*
 - Scala functions can be passed to Python as callables.
 - Works from any thread: snipy takes the GIL for you.
 
-Requires Scala 3.3+, Scala Native 0.5 and Python 3.12+.
+Requires Scala 3.9+, Scala Native 0.5.14+ and Python 3.12+.
 
 ## Install
 
 ```scala
 // project/plugins.sbt
-addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.12")
+addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.14")
 ```
 
 ```scala

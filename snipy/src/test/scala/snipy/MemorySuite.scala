@@ -106,8 +106,8 @@ def snipy_make_tracker():
 
   test("objects are released when their Py is garbage collected") {
     assume(
-      LinktimeInfo.isWeakReferenceSupported && !LinktimeInfo.gc.isBoehm,
-      "objects are only released automatically with immix or commix"
+      LinktimeInfo.isWeakReferenceSupported,
+      "objects are only released automatically with a GC that has weak references"
     )
     val tracked = new Tracker
     def allocate(): Unit = (1 to 1000).foreach(_ => tracked())

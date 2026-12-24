@@ -1,7 +1,7 @@
 import scala.scalanative.build._
 
-ThisBuild / scalaVersion := "3.3.9"
-ThisBuild / crossScalaVersions := Seq("3.3.9", "3.10.1")
+ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / crossScalaVersions := Seq("3.9.0", "3.10.1")
 ThisBuild / organization := "com.github.lolgab"
 ThisBuild / homepage := Some(uri("https://lolgab.github.io/snipy"))
 ThisBuild / licenses := List(License.Apache2)

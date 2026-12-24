@@ -4,7 +4,7 @@
 
 A rewrite for current Scala, Scala Native and Python. See the [migration guide](docs/migration.md).
 
-- Scala 3 (built with 3.3 LTS, tested up to 3.10), Scala Native 0.5, Python 3.12+.
+- Scala 3.9+, Scala Native 0.5.14+, Python 3.12+.
 - A single dynamic `Py` type replaces `PyObject`, `Dyn` and the phantom types.
 - Python references are released by the Scala Native GC through `java.lang.ref.Cleaner`; `dispose()` and `Py.local` release them deterministically. `PyZone` is gone.
 - Call arguments are converted at compile time by a macro: unsupported argument types are compile errors, and no implicit conversions are involved.
