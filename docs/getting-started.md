@@ -1,6 +1,6 @@
 # Getting started
 
-snipy embeds the CPython interpreter in a [Scala Native](https://scala-native.org) program and talks to it through the [Python C API](https://docs.python.org/3/c-api/). There is no FFI layer and no separate process: Python objects are plain pointers on the Scala side.
+snipy embeds the CPython interpreter in a [Scala Native](https://scala-native.org) program and calls the [Python C API](https://docs.python.org/3/c-api/) directly. Python runs in the same process, and Python objects are plain pointers on the Scala side.
 
 ## Requirements
 
@@ -78,7 +78,7 @@ import snipy.*
 }
 ```
 
-There is nothing to set up at run time: the interpreter starts the first time you touch a Python object.
+The interpreter starts the first time you touch a Python object.
 
 ## Choosing the interpreter at run time
 

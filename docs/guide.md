@@ -35,7 +35,7 @@ Python.builtins.sorted(xs, reverse = true) // keyword arguments
 box.label = "new"                         // setattr
 ```
 
-Arguments are converted at compile time with their type's `AsPython` instance. An argument with no conversion is a compile error, not a run-time surprise:
+Arguments are converted at compile time with their type's `AsPython` instance. An argument with no conversion is a compile error:
 
 ```scala
 math.sqrt(new Object)

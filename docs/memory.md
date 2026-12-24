@@ -1,6 +1,6 @@
 # Memory management
 
-CPython frees objects by reference counting; Scala Native frees objects with a tracing garbage collector. snipy connects the two so that you rarely have to think about either.
+CPython frees objects by reference counting; Scala Native frees objects with a tracing garbage collector. snipy releases Python references when the GC collects the Scala objects that hold them.
 
 ## One `Py`, one reference
 

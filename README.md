@@ -3,7 +3,7 @@
 [![CI](https://github.com/lolgab/snipy/actions/workflows/ci.yml/badge.svg)](https://github.com/lolgab/snipy/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.lolgab/snipy_native0.5_3)](https://central.sonatype.com/artifact/com.github.lolgab/snipy_native0.5_3)
 
-Call Python from [Scala Native](https://scala-native.org). snipy embeds CPython in your binary and talks to it through the C API: no FFI layer, no subprocess, no JVM.
+Call Python from [Scala Native](https://scala-native.org). snipy embeds CPython in your binary and calls the Python C API directly.
 
 ```scala
 import snipy.*
@@ -19,14 +19,14 @@ import snipy.*
 }
 ```
 
-- **Python, written as Python.** Attributes, calls, keyword arguments and operators read as they do in Python.
-- **Checked at compile time.** Arguments are converted by a macro; a value with no conversion doesn't compile.
-- **No manual reference counting.** Python references are released by the Scala Native GC through `java.lang.ref.Cleaner`, or right away with `Py.local` and `dispose()`.
-- **Python errors are Scala exceptions** with Python's type, message and traceback.
-- **Both directions.** Pass Scala functions to Python as callbacks.
-- **Any thread.** The GIL is taken for you.
+- Attributes, calls, keyword arguments and operators are written as in Python.
+- Arguments are converted by a macro, so a value with no conversion doesn't compile.
+- Python references are released by the Scala Native GC through `java.lang.ref.Cleaner`, or right away with `Py.local` and `dispose()`.
+- Python exceptions become `PythonException`, with type, message and traceback.
+- Scala functions can be passed to Python as callables.
+- Works from any thread: snipy takes the GIL for you.
 
-Scala 3.3+, Scala Native 0.5, Python 3.12+.
+Requires Scala 3.3+, Scala Native 0.5 and Python 3.12+.
 
 ## Install
 
@@ -61,7 +61,7 @@ nativeConfig ~= { config =>
 - [Migrating from 0.0.x](docs/migration.md)
 - [API reference](https://lolgab.github.io/snipy/api/)
 
-Or browse it all on the website: **[lolgab.github.io/snipy](https://lolgab.github.io/snipy)**.
+The same docs are on [lolgab.github.io/snipy](https://lolgab.github.io/snipy).
 
 ## Development
 

@@ -1,6 +1,6 @@
 # Migrating from 0.0.x
 
-snipy 0.1 is a rewrite for Scala 3 and Scala Native 0.5. The ideas are the same, the API is smaller.
+snipy 0.1 is a rewrite for Scala 3 and Scala Native 0.5, with a smaller API.
 
 | 0.0.x | 0.1 |
 |---|---|

@@ -8,8 +8,7 @@ out="${1:-$repo/_site}"
 
 rm -rf "$out"
 mkdir -p "$out/docs"
-cp -R "$here"/index.html "$here"/docs.html "$here"/*.css "$here"/*.js "$here"/favicon.svg "$here"/assets "$out"/
-rm -f "$out/assets/credits.json"
+cp "$here"/index.html "$here"/docs.html "$here"/style.css "$here"/docs.js "$here"/favicon.svg "$out"/
 cp "$repo"/docs/*.md "$out/docs/"
 cp "$repo/CHANGELOG.md" "$out/"
 
