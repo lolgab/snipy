@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>snipy</title>
+  <meta name="description" content="Call Python from Scala Native through the CPython C API.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./">snipy</a>
+  <nav aria-label="Main">
+    <a href="docs.html">Docs</a>
+    <a href="api/">API</a>
+    <a href="https://github.com/lolgab/snipy">GitHub</a>
+  </nav>
+</header>
+
+<main class="prose wrap">
+  <h1>snipy</h1>
+  <p>Call Python from <a href="https://scala-native.org">Scala Native</a>. snipy embeds CPython in your binary and calls the <a href="https://docs.python.org/3/c-api/">Python C API</a> directly.</p>
+
+<pre><code class="language-scala">import snipy.*
+
+@main def demo(): Unit = {
+  val json = module("json")
+  val text = json.dumps(Map("langs" -> List("scala", "python")), indent = 2)
+  println(text.as[String])
+
+  val byLength = (s: String) => s.length
+  val sorted = Python.builtins.sorted(List("ccc", "a", "bb"), key = byLength)
+  println(sorted.as[List[String]]) // List(a, bb, ccc)
+}</code></pre>
+
+  <ul>
+    <li>Attributes, calls, keyword arguments and operators are written as in Python.</li>
+    <li>Arguments are converted by a macro, so a value with no conversion doesn't compile.</li>
+    <li>Python references are released by the Scala Native GC through <code>java.lang.ref.Cleaner</code>, or right away with <code>Py.local</code> and <code>dispose()</code>.</li>
+    <li>Python exceptions become <code>PythonException</code>, with type, message and traceback.</li>
+    <li>Scala functions can be passed to Python as callables.</li>
+    <li>Works from any thread: snipy takes the GIL for you.</li>
+  </ul>
+
+  <p>Requires Scala 3.9+, Scala Native 0.5.14+ and Python 3.12+.</p>
+
+  <h2>Install</h2>
+<pre><code class="language-scala">libraryDependencies += "com.github.lolgab" %%% "snipy" % "0.1.0" // `%%` on sbt 2
+
+nativeConfig ~= { config =>
+  val python = sys.env.getOrElse("SNIPY_PYTHON", "python3")
+  def sysconfig(name: String) =
+    Seq(python, "-c", s"import sysconfig; print(sysconfig.get_config_var('$name'))").!!.trim
+  val libDir = sysconfig("LIBDIR")
+  config.withLinkingOptions(
+    _ ++ Seq(s"-L$libDir", s"-Wl,-rpath,$libDir", s"-lpython${sysconfig("LDVERSION")}")
+  )
+}</code></pre>
+  <p>See <a href="docs.html#getting-started">getting started</a> for the full setup, Scala CLI and choosing the interpreter.</p>
+
+  <h2>Documentation</h2>
+  <ul>
+    <li><a href="docs.html#getting-started">Getting started</a></li>
+    <li><a href="docs.html#guide">Guide</a></li>
+    <li><a href="docs.html#memory">Memory management</a></li>
+    <li><a href="docs.html#migration">Migrating from 0.0.x</a></li>
+    <li><a href="docs.html#changelog">Changelog</a></li>
+    <li><a href="api/">API reference</a></li>
+  </ul>
+</main>
+
+<footer class="footer wrap">
+  <p>Apache License 2.0 · <a href="https://github.com/lolgab/snipy">GitHub</a> · <a href="https://central.sonatype.com/artifact/com.github.lolgab/snipy_native0.5_3">Maven Central</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/scala.min.js"></script>
+<script>hljs.highlightAll()</script>
+</body>
+</html>
